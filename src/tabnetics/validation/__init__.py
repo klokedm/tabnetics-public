@@ -1,0 +1,1 @@
+"""Run validation suites with ``tabnetics-validation-suite``. The campaign job builders, ``tabnetics-validation-plan``, and ``tabnetics-validation-shard`` support historical replay of deprecated numbered campaigns. Evidence-bearing validation uses the HuggingFace mirror of public upstream datasets and defaults to ``dataset_integrity_policy="error"``."""

@@ -1,0 +1,600 @@
+{
+  "release": "1.6.0",
+  "upstream_revision": "4ba9198483900d99da22013f5cba1a167ec860b6",
+  "reference_sha256": "8498b581642dfd1278873d3dd5542786ad20975f36aaf0a9db81fbb34ca0e83c",
+  "catalog_spec_count": 94,
+  "catalog_identity_sha256": "7e507ae9e8d4ddac986abf2296c69a8edb767635258964a0054de083e5a0912f",
+  "scope": "Source rosters before row or column budgets. Distinct documented sources are distinct among identified development registry studies. This does not exclude individual reuse across registries or certify external generalization.",
+  "targets": {
+    "OpenML-1458": {
+      "target": "Class",
+      "source": "openml",
+      "fetch_id": "1458",
+      "release_family": "ARCENE NIPS 2003",
+      "family_relation": "overlapping_source",
+      "specimen_overlap": "verified_shared_feature_rows",
+      "basis": "The registry's name/version resolves to the same OpenML v1 artifact. Every ordered float32 feature row and the one-to-one label encoding match the normalized development file.",
+      "links": [
+        "https://www.openml.org/d/1458",
+        "https://doi.org/10.24432/C58P55"
+      ],
+      "development_matches": [
+        "arcene_nips03"
+      ],
+      "row_evidence": {
+        "unit": "full feature row",
+        "columns": 10000,
+        "shared": 200,
+        "reference_rows": 200,
+        "development_rows": 200,
+        "openml_parquet_sha256": "5141f6739fc032486deca375ebffec6d7974e076d305521c2d0ed1e99cab8fcd",
+        "development_parquet_sha256": "a7e18c693016c5b59197ec815457b259c93a13511561e549b85127a8ca6339df"
+      },
+      "additional_unresolved_relation": {
+        "development_dataset": "ovarian_petricoin",
+        "basis": "ARCENE pools three SELDI serum collections from NCI and EVMS. A separate Petricoin ovarian development task also uses NCI material. The randomized benchmark provides no crosswalk for that secondary relation."
+      }
+    },
+    "OpenML-1106": {
+      "target": "class",
+      "source": "openml",
+      "fetch_id": "1106",
+      "release_family": "Ramaswamy 2001 Global Cancer Map",
+      "family_relation": "overlapping_source",
+      "specimen_overlap": "verified_shared_feature_rows",
+      "basis": "The registry's name/version resolves to the same OpenML v1 artifact. Every ordered float32 feature row and the one-to-one label encoding match the normalized development file.",
+      "links": [
+        "https://www.openml.org/d/1106",
+        "https://doi.org/10.1073/pnas.211566398"
+      ],
+      "development_matches": [
+        "gcm_ramaswamy"
+      ],
+      "row_evidence": {
+        "unit": "full feature row",
+        "columns": 16063,
+        "shared": 190,
+        "reference_rows": 190,
+        "development_rows": 190,
+        "openml_parquet_sha256": "6bb3ba39a34822f6c605dd5ec1a1a77b8c17eb7915020b92ee8a0f8f8a61981b",
+        "development_parquet_sha256": "ea50bfcd0fb8e3247072138bdad412e5f0e20473b9c8f2fec95094b9eda76765"
+      }
+    },
+    "TCGA-TCGA-BRCA_Gene-Expression-Quantification": {
+      "target": "sample_type",
+      "source": "tcga",
+      "fetch_id": "TCGA-BRCA/Gene-Expression-Quantification",
+      "release_family": "TCGA-BRCA",
+      "family_relation": "overlapping_source",
+      "specimen_overlap": "verified_shared_ids",
+      "basis": "Every development profile matched one original Xena expression row across all 20,530 float32 genes. GDC links the release's pinned file UUIDs to TCGA participants and specimens. The Xena IDs resolve through participant plus sample-type code (15 characters); aliquot identity is unavailable.",
+      "links": [
+        "https://portal.gdc.cancer.gov/projects/TCGA-BRCA",
+        "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/HiSeqV2.gz",
+        "https://github.com/not-a-feature/TabBench-Bio/blob/4ba9198483900d99da22013f5cba1a167ec860b6/src/tabbench_bio/bio/data/tcga_sample_order.json"
+      ],
+      "development_matches": [
+        "xena_tcga_brca"
+      ],
+      "row_evidence": {
+        "unit": "TCGA participant plus sample type",
+        "development_unique_profile_matches": 956,
+        "development_distinct_participants": 844,
+        "reference_expression_files": 1231,
+        "shared_participants": 842,
+        "shared_sample_codes": 953,
+        "xena_expression_sha256": "263bf67245cc4b9062676583c0ff0306f08471a26aafd5504037e1da22133746",
+        "development_parquet_sha256": "9d4ab647d7ca586ce959836025266730db1eca4d294ce206b0fed310221b98b7"
+      },
+      "additional_development_evidence": {
+        "study": "#368 TCGA Firehose Legacy ER-IHC pilot",
+        "shared_participants": 518,
+        "development_participants": 518,
+        "link": "https://github.com/klokedm/tabnetics/issues/368#issuecomment-7238906925"
+      }
+    },
+    "TCGA-TCGA-HNSC_Gene-Expression-Quantification": {
+      "target": "sample_type",
+      "source": "tcga",
+      "fetch_id": "TCGA-HNSC/Gene-Expression-Quantification",
+      "release_family": "TCGA-HNSC",
+      "family_relation": "overlapping_source",
+      "specimen_overlap": "verified_shared_ids",
+      "basis": "Every development profile matched one original Xena expression row across all 20,530 float32 genes. GDC links the release's pinned file UUIDs to TCGA participants and specimens. The Xena IDs resolve through participant plus sample-type code (15 characters); aliquot identity is unavailable.",
+      "links": [
+        "https://portal.gdc.cancer.gov/projects/TCGA-HNSC",
+        "https://tcga.xenahubs.net/download/TCGA.HNSC.sampleMap/HiSeqV2.gz",
+        "https://github.com/not-a-feature/TabBench-Bio/blob/4ba9198483900d99da22013f5cba1a167ec860b6/src/tabbench_bio/bio/data/tcga_sample_order.json"
+      ],
+      "development_matches": [
+        "xena_tcga_hnsc_hpv"
+      ],
+      "row_evidence": {
+        "unit": "TCGA participant plus sample type",
+        "development_unique_profile_matches": 114,
+        "development_distinct_participants": 111,
+        "reference_expression_files": 566,
+        "shared_participants": 111,
+        "shared_sample_codes": 114,
+        "xena_expression_sha256": "ed2b083b327cc1ccb1274b017a9eb1b40ac28fc63b7942b31448e4a6885a596a",
+        "development_parquet_sha256": "2d7693fb1413b498d273f136ae5674a99f6d7176d0cce3c046afc3a945b54712"
+      }
+    },
+    "OpenML-1137": {
+      "target": "Tissue",
+      "source": "openml",
+      "fetch_id": "1137",
+      "release_family": "expO-GSE2109-GEMLeR",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "All numeric ID_REF values match original GSE2109 GSM accessions. No GSM occurs in the 11 GEO series named by the development registry. Common source and samples link the release targets within GEMLeR.",
+      "links": [
+        "https://www.openml.org/d/1137",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2109"
+      ],
+      "geo_accession_check": {
+        "registered_geo_series": 11,
+        "registered_unique_gsm": 1872,
+        "verified_gse2109_ids": 546,
+        "shared_registered_gsm": 0
+      },
+      "within_release": {
+        "id_unit": "GSM",
+        "shared_with_other_targets": {
+          "OpenML-1138": 546,
+          "OpenML-1140": 0
+        }
+      }
+    },
+    "OpenML-1138": {
+      "target": "Tissue",
+      "source": "openml",
+      "fetch_id": "1138",
+      "release_family": "expO-GSE2109-GEMLeR",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "All numeric ID_REF values match original GSE2109 GSM accessions. No GSM occurs in the 11 GEO series named by the development registry. Common source and samples link the release targets within GEMLeR.",
+      "links": [
+        "https://www.openml.org/d/1138",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2109"
+      ],
+      "geo_accession_check": {
+        "registered_geo_series": 11,
+        "registered_unique_gsm": 1872,
+        "verified_gse2109_ids": 1545,
+        "shared_registered_gsm": 0
+      },
+      "within_release": {
+        "id_unit": "GSM",
+        "shared_with_other_targets": {
+          "OpenML-1137": 546,
+          "OpenML-1140": 324
+        }
+      }
+    },
+    "OpenML-1140": {
+      "target": "Tissue",
+      "source": "openml",
+      "fetch_id": "1140",
+      "release_family": "expO-GSE2109-GEMLeR",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "All numeric ID_REF values match original GSE2109 GSM accessions. No GSM occurs in the 11 GEO series named by the development registry. Common source and samples link the release targets within GEMLeR.",
+      "links": [
+        "https://www.openml.org/d/1140",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2109"
+      ],
+      "geo_accession_check": {
+        "registered_geo_series": 11,
+        "registered_unique_gsm": 1872,
+        "verified_gse2109_ids": 324,
+        "shared_registered_gsm": 0
+      },
+      "within_release": {
+        "id_unit": "GSM",
+        "shared_with_other_targets": {
+          "OpenML-1137": 0,
+          "OpenML-1138": 324
+        }
+      }
+    },
+    "OpenML-1083": {
+      "target": "Decision",
+      "source": "openml",
+      "fetch_id": "1083",
+      "release_family": "RSCTC2010-1083",
+      "family_relation": "unresolved",
+      "specimen_overlap": "unresolved",
+      "basis": "OpenML identifies the RSCTC 2010 challenge and normalized anonymous array rows. The challenge record supplies no original study or specimen crosswalk; the task name does not identify an independent cohort.",
+      "links": [
+        "https://www.openml.org/d/1083",
+        "https://www.openml.org/api/v1/json/data/1083"
+      ]
+    },
+    "OpenML-1084": {
+      "target": "Decision",
+      "source": "openml",
+      "fetch_id": "1084",
+      "release_family": "RSCTC2010-1084",
+      "family_relation": "unresolved",
+      "specimen_overlap": "unresolved",
+      "basis": "OpenML identifies the RSCTC 2010 challenge and normalized anonymous array rows. The challenge record supplies no original study or specimen crosswalk; the task name does not identify an independent cohort. A direct check of the plausible GSE4475 lymphoma series (221 by 22,283) found zero identical complete feature rows in original or within-row-sorted order against the 220 anonymized challenge samples. This comparison cannot establish or rule out transformed input reuse.",
+      "links": [
+        "https://www.openml.org/d/1084",
+        "https://www.openml.org/api/v1/json/data/1084",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4475"
+      ]
+    },
+    "OpenML-1088": {
+      "target": "Decision",
+      "source": "openml",
+      "fetch_id": "1088",
+      "release_family": "RSCTC2010-1088",
+      "family_relation": "unresolved",
+      "specimen_overlap": "unresolved",
+      "basis": "OpenML identifies the RSCTC 2010 challenge and normalized anonymous array rows. The challenge record supplies no original study or specimen crosswalk; the task name does not identify an independent cohort.",
+      "links": [
+        "https://www.openml.org/d/1088",
+        "https://www.openml.org/api/v1/json/data/1088"
+      ]
+    },
+    "GEO-GSE10893": {
+      "target": "subtype",
+      "source": "geo",
+      "fetch_id": "GSE10893@GPL8864",
+      "release_family": "GSE10893",
+      "family_relation": "unresolved",
+      "specimen_overlap": "unresolved",
+      "basis": "The study combines expression and genome-variation experiments. Release platform GPL8864 is the Illumina Human-1 Genotyping BeadChip; its 180 GEO samples are genomic DNA with paired-sample BeadStudio processing. Subtype is the target. Mixed source cohorts and incompletely identified development breast cohorts leave participant reuse unresolved.",
+      "links": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE10893",
+        "https://pubmed.ncbi.nlm.nih.gov/22048815/",
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL8864"
+      ],
+      "geo_accession_check": {
+        "registered_geo_series": 11,
+        "registered_unique_gsm": 1872,
+        "shared_registered_gsm": 0
+      }
+    },
+    "GEO-GSE42861-Methylation-RA": {
+      "target": "disease state",
+      "source": "geo_matrix",
+      "fetch_id": "GSE42861",
+      "release_family": "GSE42861",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "The source is the rheumatoid arthritis blood methylation study, distinct from the identified development cohorts.",
+      "links": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42861",
+        "https://pubmed.ncbi.nlm.nih.gov/23334450/"
+      ],
+      "geo_accession_check": {
+        "registered_geo_series": 11,
+        "registered_unique_gsm": 1872,
+        "shared_registered_gsm": 0
+      }
+    },
+    "GEO-GSE50660-Methylation-Smoking": {
+      "target": "smoking (0, 1 and 2, which represent never, former and current smokers)",
+      "source": "geo_matrix",
+      "fetch_id": "GSE50660",
+      "release_family": "GSE50660",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "The source is the blood methylation study of smoking. The development SMK-CAN airway expression task has a different source, assay and endpoint.",
+      "links": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50660",
+        "https://pubmed.ncbi.nlm.nih.gov/25424692/"
+      ],
+      "geo_accession_check": {
+        "registered_geo_series": 11,
+        "registered_unique_gsm": 1872,
+        "shared_registered_gsm": 0
+      }
+    },
+    "GEO-GSE147221-Methylation-Schizophrenia": {
+      "target": "status",
+      "source": "geo_matrix",
+      "fetch_id": "GSE147221",
+      "release_family": "GSE147221",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "The source is the Dublin schizophrenia blood methylation cohort. The release uses 679 QC-retained samples from the 720-sample series.",
+      "links": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE147221",
+        "https://pubmed.ncbi.nlm.nih.gov/33646943/"
+      ],
+      "geo_accession_check": {
+        "registered_geo_series": 11,
+        "registered_unique_gsm": 1872,
+        "shared_registered_gsm": 0
+      }
+    },
+    "MGYS00001056": {
+      "target": "isolation source",
+      "source": "mgnify",
+      "fetch_id": "MGYS00001056",
+      "release_family": "PRJNA275349",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Human Microbiome Environment Metagenome. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00001056",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA275349"
+      ],
+      "deposited_project": "PRJNA275349",
+      "within_release": {
+        "paired_target": "MGYS00005380",
+        "shared_sample_accessions": 250,
+        "shared_source_material_ids": 63,
+        "link": "https://github.com/not-a-feature/TabBench-Bio/blob/4ba9198483900d99da22013f5cba1a167ec860b6/src/tabbench_bio/bio/data/mgnify_groups.json"
+      }
+    },
+    "MGYS00001255": {
+      "target": "host sex",
+      "source": "mgnify",
+      "fetch_id": "MGYS00001255",
+      "release_family": "PRJNA307231",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Human feces metagenome 16s rDNA sequencing. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00001255",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA307231"
+      ],
+      "deposited_project": "PRJNA307231"
+    },
+    "MGYS00002425": {
+      "target": "host sex",
+      "source": "mgnify",
+      "fetch_id": "MGYS00002425",
+      "release_family": "PRJNA301903",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "EMG produced TPA metagenomics assembly of the Metagenomic sequencing of preterm infant gut microbiota raw sequence reads () data set.. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00002425",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA301903"
+      ],
+      "deposited_project": "PRJEB24849"
+    },
+    "MGYS00005285": {
+      "target": "host sex",
+      "source": "mgnify",
+      "fetch_id": "MGYS00005285",
+      "release_family": "PRJNA422434",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "EMG produced TPA metagenomics assembly of the A metagenome-wide association study of gut microbiota in type 2 diabetes. (gut metagenome) data set.. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00005285",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA422434"
+      ],
+      "deposited_project": "PRJEB30046"
+    },
+    "MGYS00005379": {
+      "target": "environment (material)",
+      "source": "mgnify",
+      "fetch_id": "MGYS00005379",
+      "release_family": "PRJNA46333",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "EMG produced TPA metagenomics assembly of the PRJNA46333 data set (Gene-Environment Interactions at the Skin Surface).. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00005379",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA46333"
+      ],
+      "deposited_project": "PRJEB33701"
+    },
+    "MGYS00005380": {
+      "target": "isolation source",
+      "source": "mgnify",
+      "fetch_id": "MGYS00005380",
+      "release_family": "PRJNA275349",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "EMG produced TPA metagenomics assembly of the PRJNA275349 data set (Human Microbiome Environment Metagenome).. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00005380",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA275349"
+      ],
+      "deposited_project": "PRJEB33728",
+      "within_release": {
+        "paired_target": "MGYS00001056",
+        "shared_sample_accessions": 250,
+        "shared_source_material_ids": 63,
+        "link": "https://github.com/not-a-feature/TabBench-Bio/blob/4ba9198483900d99da22013f5cba1a167ec860b6/src/tabbench_bio/bio/data/mgnify_groups.json"
+      }
+    },
+    "MGYS00005381": {
+      "target": "environment (biome)",
+      "source": "mgnify",
+      "fetch_id": "MGYS00005381",
+      "release_family": "PRJNA300541",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "EMG produced TPA metagenomics assembly of the PRJNA300541 data set (Antibiotic resistance exchange between microbiota in resource-poor settings in Latin America).. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00005381",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA300541"
+      ],
+      "deposited_project": "PRJEB33719"
+    },
+    "MGYS00005384": {
+      "target": "host sex",
+      "source": "mgnify",
+      "fetch_id": "MGYS00005384",
+      "release_family": "PRJNA266117",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Human skin bacterial metagenome and Virome Metagenome. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00005384",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA266117"
+      ],
+      "deposited_project": "PRJNA266117"
+    },
+    "MGYS00006282": {
+      "target": "host sex",
+      "source": "mgnify",
+      "fetch_id": "MGYS00006282",
+      "release_family": "PRJNA728374",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "EMG produced TPA metagenomics assembly of PRJNA728374 data set (Gut microbiome responses to dietary intervention with hypocholesterolemic vegetable oils.).. Released observations are metagenome samples. The registry contains no declared originating microbiome cohort. Unlinked human participants cannot be excluded.",
+      "links": [
+        "https://www.ebi.ac.uk/metagenomics/studies/MGYS00006282",
+        "https://www.ebi.ac.uk/ena/browser/view/PRJNA728374"
+      ],
+      "deposited_project": "PRJEB64264"
+    },
+    "gut-cirrhosis": {
+      "target": "disease",
+      "source": "metagenomics",
+      "fetch_id": "cirrhosis",
+      "release_family": "Qin-2014-liver-cirrhosis-MetAML",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Qin et al. profiled stool in 232 people with cirrhosis or controls in the released MetAML view. It is a separate study from the MGnify Qin type-2-diabetes task; individual cross-study linkage is unavailable.",
+      "links": [
+        "https://doi.org/10.1038/nature13568",
+        "https://github.com/SegataLab/metaml"
+      ]
+    },
+    "local-DeepLoc2-Fungi-ESM2": {
+      "target": "membrane",
+      "source": "local",
+      "fetch_id": "deeploc2_fungi_esm2_t33.parquet",
+      "release_family": "DeepLoc2-SwissProt-fungal",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "distinct_observation_units",
+      "basis": "Release observations are 5,841 fungal Swiss-Prot proteins. The reviewed development registry has no fungal-protein observation cohort.",
+      "links": [
+        "https://services.healthtech.dtu.dk/services/DeepLoc-2.0/",
+        "https://doi.org/10.1093/nar/gkac278"
+      ]
+    },
+    "local-BRCA_Evo2-VEP": {
+      "target": "y",
+      "source": "local",
+      "fetch_id": "brca_evo2_vep.parquet",
+      "release_family": "BRCA-variant-functional-assay-Evo2",
+      "family_relation": "unresolved",
+      "specimen_overlap": "unresolved",
+      "basis": "The release curates functional classes of BRCA variants from a sequence-embedding input CSV. The source does not provide a clinical donor crosswalk. A BRCA gene name cannot identify the TCGA-BRCA study.",
+      "links": [
+        "https://github.com/not-a-feature/TabBench-Bio/releases/tag/v1.1.0",
+        "https://github.com/not-a-feature/TabBench-Bio/blob/4ba9198483900d99da22013f5cba1a167ec860b6/scripts/generate_brca_embeddings.py"
+      ]
+    },
+    "FusionAI-NTv2-GeneFusion": {
+      "target": "fusion",
+      "source": "fusionai",
+      "fetch_id": "18713246/nt-middle",
+      "release_family": "FusionAI-breakpoint-pairs",
+      "family_relation": "unresolved",
+      "specimen_overlap": "unresolved",
+      "basis": "The published embeddings mix known fusion breakpoint pairs and constructed negatives. Exact sequence-partner grouping does not identify the collection study or donor for each positive; original disease-biobank overlap remains unresolved.",
+      "links": [
+        "https://doi.org/10.5281/zenodo.18713246",
+        "https://github.com/not-a-feature/TabBench-Bio/blob/4ba9198483900d99da22013f5cba1a167ec860b6/src/tabbench_bio/bio/loaders/fusionai.py"
+      ]
+    },
+    "TDC-BBB-Martins": {
+      "target": "Y",
+      "source": "tdc",
+      "fetch_id": "bbb_martins",
+      "release_family": "Martins-BBB",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Martins IF et al. (2012), A Bayesian approach to in silico blood-brain barrier penetration modeling. The development DOROTHEA compound data lack a crosswalk to canonical parent structures, so entity-level independence is unresolved.",
+      "links": [
+        "https://tdcommons.ai/single_pred_tasks/adme/#bbb-blood-brain-barrier-martins-et-al",
+        "https://dataverse.harvard.edu/api/access/datafile/4259566"
+      ],
+      "source_sha256": "eb32676c7bf6e2bcd98b7625186bbb2ba4e4644c1d1468dfa18b6be665bd5e98"
+    },
+    "TDC-AMES": {
+      "target": "Y",
+      "source": "tdc",
+      "fetch_id": "ames",
+      "release_family": "Hansen-Ames",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Hansen K et al. (2009), Benchmark data set for in silico prediction of Ames mutagenicity. The development DOROTHEA compound data lack a crosswalk to canonical parent structures, so entity-level independence is unresolved.",
+      "links": [
+        "https://tdcommons.ai/single_pred_tasks/tox/#ames-mutagenicity",
+        "https://dataverse.harvard.edu/api/access/datafile/4259564"
+      ],
+      "source_sha256": "825c2b4c31c9cec81aa32eb394fd24e6b32ee4959905d4272e56483ecb6f3e16"
+    },
+    "TDC-CYP3A4-Veith": {
+      "target": "Y",
+      "source": "tdc",
+      "fetch_id": "cyp3a4_veith",
+      "release_family": "Veith-CYP3A4",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Veith H et al. (2009), Comprehensive characterization of cytochrome P450 isozyme selectivity. The development DOROTHEA compound data lack a crosswalk to canonical parent structures, so entity-level independence is unresolved.",
+      "links": [
+        "https://tdcommons.ai/single_pred_tasks/adme/#cyp-p450-3a4-inhibition-veith-et-al",
+        "https://dataverse.harvard.edu/api/access/datafile/4259582"
+      ],
+      "source_sha256": "4c85a4cea9ffadd36fdd188f96b866d1d8db5d333a6d423172cf4363a585565a"
+    },
+    "MoleculeNet-Tox21-SR-MMP": {
+      "target": "SR-MMP",
+      "source": "moleculenet",
+      "fetch_id": "SR-MMP",
+      "release_family": "Tox21",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Wu Z et al. (2018), MoleculeNet: a benchmark for molecular machine learning. doi:10.1039/C7SC02664A; Tox21 SR-MMP assay. The development DOROTHEA compound data lack a crosswalk to canonical parent structures, so entity-level independence is unresolved.",
+      "links": [
+        "https://deepchem.readthedocs.io/en/latest/api_reference/moleculenet.html#tox21-datasets",
+        "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/tox21.csv.gz"
+      ],
+      "source_sha256": "45d09792492ce049039dd24aa27b07fc79ce20c573187d4d90bcd178c0c0d360",
+      "within_release": {
+        "paired_target": "MoleculeNet-Tox21-NR-AhR",
+        "unit": "canonical parent structure after endpoint-specific conflict removal",
+        "retained": 5709,
+        "shared": 5150
+      }
+    },
+    "MoleculeNet-Tox21-NR-AhR": {
+      "target": "NR-AhR",
+      "source": "moleculenet",
+      "fetch_id": "NR-AhR",
+      "release_family": "Tox21",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Wu Z et al. (2018), MoleculeNet: a benchmark for molecular machine learning. doi:10.1039/C7SC02664A; Tox21 NR-AhR assay. The development DOROTHEA compound data lack a crosswalk to canonical parent structures, so entity-level independence is unresolved.",
+      "links": [
+        "https://deepchem.readthedocs.io/en/latest/api_reference/moleculenet.html#tox21-datasets",
+        "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/tox21.csv.gz"
+      ],
+      "source_sha256": "45d09792492ce049039dd24aa27b07fc79ce20c573187d4d90bcd178c0c0d360",
+      "within_release": {
+        "paired_target": "MoleculeNet-Tox21-SR-MMP",
+        "unit": "canonical parent structure after endpoint-specific conflict removal",
+        "retained": 6429,
+        "shared": 5150
+      }
+    },
+    "MW-ST001000-CD-UC": {
+      "target": "diagnosis",
+      "source": "metabolomics",
+      "fetch_id": "ST001000",
+      "release_family": "PRISM-ST001000-AN001880",
+      "family_relation": "distinct_documented_source",
+      "specimen_overlap": "unresolved",
+      "basis": "Release uses PRISM stool samples for Crohn disease versus ulcerative colitis. The UMCG validation cohort is excluded. No DUMMY-eligible folds at the reference cell.",
+      "links": [
+        "https://doi.org/10.1038/s41564-018-0306-4",
+        "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?StudyID=ST001000"
+      ]
+    }
+  }
+}

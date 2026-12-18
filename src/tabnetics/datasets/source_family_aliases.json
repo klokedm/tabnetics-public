@@ -1,0 +1,130 @@
+{
+  "schema": "tabnetics_source_family_aliases_v1",
+  "scope": "Catalog source-family relations, not proof of row identity, real-data loading, or independence of different groups. Bind actual artifact provenance before confirmatory use.",
+  "families": [
+    {
+      "family_id": "armstrong_2002_mll",
+      "dataset_ids": ["mll_microarray", "leukemia_1_72_3class"],
+      "relation": "same_study_different_feature_versions",
+      "evidence": ["https://doi.org/10.1038/ng765", "core/src/tabnetics/datasets/registry.py#mll_microarray", "core/src/tabnetics/datasets/registry.py#leukemia_1_72_3class"],
+      "reason": "The OpenML and biolab.si catalog entries derive from the Armstrong 2002 study and retain 12582 and 12533 features, respectively."
+    },
+    {
+      "family_id": "alizadeh_2000_lymphoma",
+      "dataset_ids": ["lymphoma_3", "lymphoma_9", "lymphoma_11"],
+      "relation": "verified_shared_expression_rows_with_alternate_labels",
+      "evidence": ["https://doi.org/10.1038/35000501", "https://github.com/klokedm/tabnetics/issues/21#issuecomment-7255305214"],
+      "reason": "The pinned nine- and eleven-class inputs have identical expression rows in the same order across all 4026 features. The three-class input contains 66 exact rows from those 96-row views."
+    },
+    {
+      "family_id": "su_2001_carcinoma",
+      "dataset_ids": ["carcinom_11class", "tumor11_su"],
+      "relation": "verified_shared_expression_rows_with_feature_transform",
+      "evidence": ["https://pubmed.ncbi.nlm.nih.gov/11606367/", "https://doi.org/10.1186/1471-2105-7-228", "https://github.com/klokedm/tabnetics/issues/21#issuecomment-7257924431"],
+      "reason": "All 9182 Carcinom probes match an ordered subset of the 12533 Su probes after flooring intensities at 20 and applying log10. Both pinned inputs have the same 174 row positions and class partitions."
+    },
+    {
+      "family_id": "ramaswamy_2001_gcm",
+      "dataset_ids": ["gcm_ramaswamy"],
+      "relation": "verified_benchmark_redistribution",
+      "evidence": ["https://doi.org/10.1093/bioinformatics/17.suppl_1.s316", "https://www.openml.org/d/1106", "https://github.com/klokedm/tabnetics/issues/21#issuecomment-7258013585"],
+      "reason": "The pinned 190-row, 16063-feature GCM input has the parquet digest of the development file whose full feature rows and label partition matched OpenML 1106."
+    },
+    {
+      "family_id": "garber_2001_lung",
+      "dataset_ids": ["rv_lung_discrete"],
+      "relation": "verified_benchmark_redistribution",
+      "evidence": ["https://doi.org/10.1073/pnas.241500798", "https://doi.org/10.1142/S0219720005001004", "https://github.com/klokedm/tabnetics/issues/21#issuecomment-7258013585"],
+      "reason": "All 73 rows, 325 feature values per row, and the seven-class partition match the author's discretized mRMR sample matrix. Ding and Peng attribute the samples to Garber."
+    },
+    {
+      "family_id": "islr_nci60",
+      "dataset_ids": ["nci60_ross", "nci60_strict_holdout", "nci_61_8class", "int_cdf_nci60", "int_distribution_stability_confidence", "nci9_60_9class", "tumor9_openml"],
+      "relation": "shared_cell_line_panel_across_assays",
+      "evidence": ["https://doi.org/10.1038/73432", "https://doi.org/10.1073/pnas.191368598", "https://www.openml.org/d/45083", "https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242173435"],
+      "reason": "The frozen catalog inputs match either the Ross ISLR matrix (or its 8-class proxy) or the OpenML 9-Tumors redistribution. The underlying studies measured the same NCI-60 cell-line panel using different assays."
+    },
+    {
+      "family_id": "golub_1999_leukemia",
+      "dataset_ids": ["leukemia_golub", "int_cdf_leukemia"],
+      "relation": "declared_base_dataset_transform",
+      "evidence": ["core/src/tabnetics/datasets/registry.py#int_cdf_leukemia"],
+      "reason": "Integrated CDF variant explicitly declares leukemia_golub as its base dataset."
+    },
+    {
+      "family_id": "alon_colon",
+      "dataset_ids": ["colon_alon", "int_cdf_colon", "int_low_gof_downweighting"],
+      "relation": "declared_base_dataset_transform",
+      "evidence": ["core/src/tabnetics/datasets/registry.py#int_cdf_colon", "core/src/tabnetics/datasets/registry.py#int_low_gof_downweighting"],
+      "reason": "Both integrated scenarios explicitly declare colon_alon as their base dataset."
+    },
+    {
+      "family_id": "nutt_2003_brain_tumor_2",
+      "dataset_ids": ["brain_tumor_2", "brain_tumor_2_50_4class"],
+      "relation": "historical_display_alias",
+      "evidence": ["scripts/docs/correct_results_snapshot.py#display_tables", "core/src/tabnetics/datasets/registry.py#brain_tumor_2_50_4class"],
+      "reason": "Published-results reconstruction explicitly maps the shorter historical identifier to the current Nutt dataset identifier."
+    },
+    {
+      "family_id": "hf_mubashir1837_breast_ge",
+      "dataset_ids": ["hf_breast_ge", "hf_breast_ge_mubashir1837"],
+      "relation": "verified_redistribution_subset_and_display_alias",
+      "evidence": ["https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280902", "https://doi.org/10.1186/s10020-025-01338-8", "https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242298449", "scripts/docs/correct_results_snapshot.py#display_tables"],
+      "reason": "The pinned breast-response input matches the raw counts for 51 GSE280902 baseline specimens and their response labels. The shorter identifier is a historical display alias."
+    },
+    {
+      "family_id": "uci_isolet",
+      "dataset_ids": ["rv_isolet"],
+      "relation": "verified_redistribution_subset",
+      "evidence": ["https://archive.ics.uci.edu/dataset/54/isolet", "https://digitalcollections.ohsu.edu/record/3888/files/csetech-205.pdf", "https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242001958"],
+      "reason": "All 1560 pinned rows uniquely match the first 1560 official ISOLET training-file rows. The scikit-feature redistribution reorders 52 utterances from each of 30 speakers."
+    },
+    {
+      "family_id": "columbia_coil20",
+      "dataset_ids": ["rv_coil20"],
+      "relation": "verified_benchmark_redistribution",
+      "evidence": ["https://www.cs.columbia.edu/CAVE/software/softlib/coil-20.php", "https://github.com/jundongl/scikit-feature/blob/master/skfeature/data/COIL20.mat", "https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242001958"],
+      "reason": "The pinned input exactly matches the scikit-feature COIL-20 matrix and labels for 72 views of each of 20 physical objects."
+    },
+    {
+      "family_id": "usps_zip_digits",
+      "dataset_ids": ["rv_usps"],
+      "relation": "verified_redistribution_pooled_partitions",
+      "evidence": ["https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#usps", "https://yann.lecun.org/exdb/publis/pdf/lecun-90c.pdf", "https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242075157"],
+      "reason": "The pinned scikit-feature input exactly concatenates the 7291 LIBSVM USPS training rows and the 2007 published test rows, including feature order and labels."
+    },
+    {
+      "family_id": "olivetti_faces_proxies",
+      "dataset_ids": ["orlraws10p", "warp_pie10p", "pixraw10p"],
+      "relation": "verified_shared_images_and_augmentations",
+      "evidence": ["https://scikit-learn.org/stable/datasets/real_world.html#the-olivetti-faces-dataset", "core/src/tabnetics/domains/face/datasets.py#load_face_proxy_dataset", "https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242244548"],
+      "reason": "All three pinned shards exactly replay from the same 100 Olivetti source images. The ORL and Pix proxies preserve the same image order at different resolutions. The Warp proxy includes 110 augmented derivatives."
+    },
+    {
+      "family_id": "ar_face_database",
+      "dataset_ids": ["rv_warpar10p"],
+      "relation": "verified_benchmark_redistribution",
+      "evidence": ["https://portalrecerca.uab.cat/en/publications/the-ar-face-database-cvc-technical-report-24/", "https://jundongl.github.io/scikit-feature/datasets.html", "https://github.com/klokedm/tabnetics/issues/21#issuecomment-7258013585"],
+      "reason": "The pinned input matches the scikit-feature warpAR10P feature matrix and class partition for 13 images of each of ten AR identities."
+    },
+    {
+      "family_id": "yale_face_database",
+      "dataset_ids": ["rv_yale"],
+      "relation": "verified_benchmark_redistribution",
+      "evidence": ["https://www.cs.yale.edu/cvc/projects/yalefaces/yalefaces.html", "https://jundongl.github.io/scikit-feature/datasets.html", "https://github.com/klokedm/tabnetics/issues/21#issuecomment-7258013585"],
+      "reason": "The pinned input matches the scikit-feature Yale feature matrix and class partition for 11 images of each of 15 Yale identities."
+    }
+  ],
+  "unresolved_relations": [
+    {
+      "dataset_ids": ["nci9_60_9class", "tumor9_openml", "nci60_ross", "nci60_strict_holdout", "nci_61_8class", "int_cdf_nci60", "int_distribution_stability_confidence"],
+      "evidence": ["https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242173435"],
+      "reason": "The row-level crosswalk between the ISLR-derived entries and the OpenML 9-Tumors entries remains unresolved."
+    },
+    {
+      "dataset_ids": ["hf_breast_ge", "hf_breast_ge_mubashir1837"],
+      "evidence": ["https://github.com/klokedm/tabnetics/issues/378#issuecomment-7242298449"],
+      "reason": "The original study is verified. Participant overlap with other breast-cancer studies has not been assessed."
+    }
+  ]
+}
